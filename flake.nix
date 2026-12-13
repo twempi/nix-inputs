@@ -58,8 +58,11 @@
     startpage-src,
     ...
   }: let
-    systems = ["x86_64-linux"];
+    linuxSystems = ["x86_64-linux"];
+    # Only the startpage is portable; everything else is a Linux service or theme.
+    systems = linuxSystems ++ ["aarch64-darwin"];
     forAll = nixpkgs.lib.genAttrs systems;
+    isLinux = system: builtins.elem system linuxSystems;
     pkgsFor = system:
       import nixpkgs {
         inherit system;
@@ -88,19 +91,22 @@
 
       startpage = final.callPackage ./pkgs/startpage.nix {
         src = startpage-src;
+        # Otherwise callPackage passes pkgs.hostname (a derivation) as the hostname.
+        hostname = null;
       };
     };
 
-    packages = forAll (system: {
-      inherit
-        (pkgsFor system)
-        gesturelight
-        kalshi-trader
-        minimal-grub-theme
-        suwayomi-server
-        startpage
-        ;
-    });
+    packages = forAll (system:
+      {inherit (pkgsFor system) startpage;}
+      // nixpkgs.lib.optionalAttrs (isLinux system) {
+        inherit
+          (pkgsFor system)
+          gesturelight
+          kalshi-trader
+          minimal-grub-theme
+          suwayomi-server
+          ;
+      });
 
     nixosModules = {
       overlay = overlayModule;
