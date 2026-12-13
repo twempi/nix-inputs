@@ -142,11 +142,11 @@
     "startpage-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795679985,
-        "narHash": "sha256-uOVNpRmI9k5LfGokSl7XemicnfapZpio6INVOtS3cko=",
+        "lastModified": 1797202185,
+        "narHash": "sha256-DPrd6mlQmCz5UHVBOm7oyxrmP0x5JXyXCQyc/tRwrIc=",
         "owner": "twempi",
         "repo": "startpage",
-        "rev": "b2fe383af3933f1110d1bfe1366375a44fded086",
+        "rev": "1c0a87ebb3d80c8130801eecae965cd60d48b0dd",
         "type": "github"
       },
       "original": {
