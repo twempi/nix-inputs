@@ -3,11 +3,11 @@
     "block-blast-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798320350,
-        "narHash": "sha256-lEOdBHl0ISA5JLTVTn+is+M1yORbSmTaSwdlaEtlTsE=",
+        "lastModified": 1798323258,
+        "narHash": "sha256-GYcpzIp7mHyAxfhNJCocAOxWvRE1Vc8K2OG8AmeHqa0=",
         "owner": "twempi",
         "repo": "block-blast",
-        "rev": "9a0e9dfcdc680574c67e0cf3ae7bc2487ce7879a",
+        "rev": "a955cf0864c90bbe9d5f05373d803af27c325213",
         "type": "github"
       },
       "original": {
