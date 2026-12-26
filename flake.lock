@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "block-blast-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798320350,
+        "narHash": "sha256-lEOdBHl0ISA5JLTVTn+is+M1yORbSmTaSwdlaEtlTsE=",
+        "owner": "twempi",
+        "repo": "block-blast",
+        "rev": "9a0e9dfcdc680574c67e0cf3ae7bc2487ce7879a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "twempi",
+        "repo": "block-blast",
+        "type": "github"
+      }
+    },
     "canvas-scraper-src": {
       "flake": false,
       "locked": {
@@ -128,6 +144,7 @@
     },
     "root": {
       "inputs": {
+        "block-blast-src": "block-blast-src",
         "canvas-scraper-src": "canvas-scraper-src",
         "gesturelight-src": "gesturelight-src",
         "kalshi-trader-src": "kalshi-trader-src",

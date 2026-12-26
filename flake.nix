@@ -31,6 +31,10 @@
       url = "github:twempi/kalshi-trader";
       flake = false;
     };
+    block-blast-src = {
+      url = "github:twempi/block-blast";
+      flake = false;
+    };
     minimal-grub-theme-src = {
       url = "github:twempi/minimal-grub-theme";
       flake = false;
@@ -53,6 +57,7 @@
     pyproject-build-systems,
     gesturelight-src,
     kalshi-trader-src,
+    block-blast-src,
     minimal-grub-theme-src,
     canvas-scraper-src,
     startpage-src,
@@ -83,6 +88,10 @@
         inherit pyproject-nix uv2nix pyproject-build-systems;
       };
 
+      blockblast = final.callPackage ./pkgs/blockblast.nix {
+        src = block-blast-src;
+      };
+
       minimal-grub-theme = final.callPackage ./pkgs/minimal-grub-theme.nix {
         src = minimal-grub-theme-src;
       };
@@ -101,6 +110,7 @@
       // nixpkgs.lib.optionalAttrs (isLinux system) {
         inherit
           (pkgsFor system)
+          blockblast
           gesturelight
           kalshi-trader
           minimal-grub-theme
